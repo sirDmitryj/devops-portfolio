@@ -59,9 +59,6 @@ function getUI() {
 
 // The early head script sets the initial theme before the stylesheet is painted.
 const themeButton = document.querySelector('#theme-toggle');
-const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
-let themeExplicit = false;
-try { themeExplicit = ['light', 'dark'].includes(localStorage.getItem('portfolio-theme')); } catch (_) {}
 function applyTheme(theme, persist = false) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
@@ -72,9 +69,8 @@ function applyTheme(theme, persist = false) {
   themeButton.setAttribute('title', action);
   themeButton.setAttribute('aria-pressed', String(dark));
   document.querySelector('#theme-label').textContent = dark ? themeCopy.lightLabel : themeCopy.darkLabel;
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#0a100d' : '#f5f8f2';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#071912' : '#f5f8f2';
   if (persist) {
-    themeExplicit = true;
     try { localStorage.setItem('portfolio-theme', theme); } catch (_) {}
   }
 }
@@ -120,14 +116,6 @@ let activeProject = null;
 let lastTrigger = null;
 let runGeneration = 0;
 
-function visibleProjectCount() {
-  return [...document.querySelectorAll('.project-card')].filter(card => !card.hidden).length;
-}
-
-function updateResultCount() {
-  document.querySelector('.result-count').textContent = getUI().resultCount(visibleProjectCount());
-}
-
 function updateLanguageControl() {
   const ui = getUI();
   const label = I18N.labels[currentLanguage];
@@ -153,7 +141,6 @@ function setLanguage(language, persist = true) {
   document.querySelector('meta[name="description"]').content = I18N.meta[language].description;
   translateSubtree(document.body);
   updateLanguageControl();
-  updateResultCount();
   applyTheme(document.documentElement.dataset.theme || 'light');
   if (persist) {
     try { localStorage.setItem('portfolio-language', language); } catch (_) {}
@@ -165,9 +152,7 @@ function setLanguage(language, persist = true) {
 }
 
 themeButton.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
-themeMedia.addEventListener('change', event => {
-  if (!themeExplicit) applyTheme(event.matches ? 'dark' : 'light');
-});
+
 
 document.querySelectorAll('[data-language]').forEach(button => {
   button.addEventListener('click', () => {
@@ -180,21 +165,6 @@ document.querySelectorAll('[data-language]').forEach(button => {
 document.addEventListener('click', event => {
   const picker = document.querySelector('#language-switcher');
   if (picker.open && !picker.contains(event.target)) picker.removeAttribute('open');
-});
-
-document.querySelectorAll('[data-filter]').forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    document.querySelectorAll('.project-card').forEach(card => {
-      card.hidden = filter !== 'all' && card.dataset.category !== filter;
-    });
-    updateResultCount();
-  });
 });
 
 function selectTab(tab, moveFocus = false) {
