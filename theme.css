@@ -266,3 +266,84 @@ dialog::backdrop { background: #06100cd9; }
   .language-icon { display: none; }
   .language-menu { width: 178px; right: -48px; }
 }
+
+/* Emerald portfolio */
+:root[data-theme="dark"] {
+  --bg:#051810; --header:#051810f5; --paper:#092419; --ink:#faf8ef;
+  --green:#77f6ac; --muted:#bdd4c6; --subtle:#a3bdaf; --line:#32694c;
+  --button:#77f6ac; --button-hover:#a1ffc9; --button-text:#051810;
+  --section:#081e15; --pale:#133926; --soft:#102e20;
+}
+.header-inner {height:72px;gap:24px}
+.identity-name,.nav-count,#theme-label,.language-icon,.card-topline {display:none}
+.monogram {display:block;width:auto;height:auto;background:none;color:var(--green);font:1000 43px/1 Arial,sans-serif;letter-spacing:-.08em}
+.monogram span {position:static}
+nav {font-size:16px}
+.theme-toggle {min-width:42px;padding:8px;background:none;border:0;color:var(--ink)}
+.hero {grid-template-columns:55% 45%;gap:0;padding-block:12px}
+.hero-copy {padding-block:32px}
+.hero .eyebrow {color:var(--ink);font-size:clamp(10px,1vw,14px)}
+.green-dot {background:var(--green);width:10px;height:10px}
+#hero-title {font:900 min(6vw,78px)/1.01 Arial,sans-serif;letter-spacing:-.065em;margin:24px 0 18px}
+.hero-description {color:var(--ink);font-size:clamp(16px,1.55vw,21px);line-height:1.45;max-width:26em;margin-bottom:30px}
+.primary-button,.hero-connect {font-size:16px;gap:12px}
+.hero-connect {color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.server {position:relative;display:grid;place-items:center}
+.server::before {content:"";position:absolute;inset:0 -7%;background:repeating-linear-gradient(30deg,var(--line) 0 1px, transparent 1px 48px),repeating-linear-gradient(-30deg,var(--line) 0 1px, transparent 1px 48px);mask-image:radial-gradient(ellipse,#000 20%,transparent 73%)}
+.server img {position:relative;width:90%;height:auto}
+.tech-strip {background:transparent;border:none}
+.tech-strip>.container {border-block:1px solid var(--line);justify-content:space-around;padding-block:16px}
+.tech-strip span {display:flex;align-items:center;gap:12px;color:var(--ink);font-size:16px}
+.tech-strip svg,.card-body svg {width:32px;height:32px;flex:none;color:var(--green);transition:transform .25s}
+.tech-strip span:hover svg {transform:translateY(-4px)}
+.projects-section {padding-top:38px}
+.section-top h2 {font-size:clamp(28px,3.3vw,42px);font-weight:800;letter-spacing:-.05em;margin-bottom:22px}
+sup {color:var(--green);font-size:.5em;margin-left:.35em}
+.project-card {border-color:color-mix(in srgb,var(--green) 58%,var(--bg));display:flex}
+.project-card:is(:hover,:focus-within) {border-color:var(--green);box-shadow:0 10px 32px #42e69418}
+.card-body {display:flex;flex-direction:column;width:100%}
+.project-card h3 {display:flex;align-items:center;gap:15px;margin-top:0;font-size:clamp(20px,2vw,26px);font-weight:750}
+.card-body>p {font:14px/1.65 var(--mono);min-height:0}
+.card-bottom {margin-top:auto;flex-wrap:wrap}
+.tags>span,.repo-placeholder {font-size:11px}
+.detail-button,.repo-link,.contact-links a {font-size:14px}
+.profile-shell {background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:10px;font:14px/1.8 var(--mono);white-space:pre-wrap}
+.profile-shell span {color:var(--green)}
+.contact-links {flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference) {
+  .server img {animation:float-server 6s ease-in-out infinite}
+  @keyframes float-server {50% {transform:translateY(-9px)}}
+  @supports (animation-timeline:view()) {
+    .project-card,.skill-group {animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    @keyframes enter {from {opacity:.55;translate:0 12px}}
+  }
+}
+@media(max-width:900px) {
+  .header-inner,nav {gap:14px}
+  nav,.primary-button,.hero-connect {font-size:14px}
+  .tech-strip>.container {display:grid;grid-template-columns:repeat(3,1fr)}
+  .tech-strip span {font-size:14px}
+  .hero-actions {gap:14px}
+}
+@media(max-width:700px) {
+  .hero {grid-template-columns:100%;padding-block:0 16px}
+  .hero-copy {padding-block:36px 12px}
+  #hero-title {font-size:min(11.25vw,68px)}
+  .server {width:min(90%,350px);justify-self:center}
+  .header-inner {height:64px;gap:8px}
+  .monogram {font-size:32px}
+  nav {font-size:12px;gap:10px}
+  .linkedin-nav {display:none}
+  .tech-strip>.container {grid-template-columns:repeat(2,1fr);gap:14px}
+  .tech-strip svg {width:24px;height:24px}
+  .tech-strip span {gap:7px;font-size:13px}
+  .primary-button {padding:12px}
+  .hero .eyebrow {letter-spacing:.03em;gap:5px}
+}
+@media(max-width:450px) {
+  nav a:nth-child(2) {display:none}
+}
+.header-controls {margin-left:0}
+@media (prefers-reduced-motion:reduce) {
+  .tech-strip span:hover svg,.project-card:hover,.primary-button:hover {transform:none}
+}

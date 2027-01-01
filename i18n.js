@@ -96,6 +96,9 @@ window.PORTFOLIO_I18N = {
   },
   strings: {
     pl: {
+      'I build projects with Linux, Docker and GitHub Actions. AWS Certified Cloud Practitioner.': 'Tworzę projekty z użyciem Linuksa, Dockera i GitHub Actions. Mam certyfikat AWS Certified Cloud Practitioner.',
+      'View projects': 'Zobacz projekty',
+      'Selected projects': 'Wybrane projekty',
       'Skip to content': 'Przejdź do treści',
       'JUNIOR DEVOPS PORTFOLIO': 'PORTFOLIO JUNIOR DEVOPS',
       'Projects': 'Projekty', 'About me': 'O mnie',
@@ -143,6 +146,9 @@ window.PORTFOLIO_I18N = {
       'Filter projects': 'Filtruj projekty', 'Main navigation': 'Główna nawigacja', 'Dmytro Poliakov, home': 'Dmytro Poliakov, strona główna', 'Illustrative workflow: code, build, run, observe. A learning loop, not a live deployment.': 'Przykładowy workflow: kod, build, uruchomienie, obserwacja. Pętla nauki, a nie działające wdrożenie.', 'Code to build to run to health check': 'Od kodu przez build i uruchomienie do health check'
     },
     ru: {
+      'I build projects with Linux, Docker and GitHub Actions. AWS Certified Cloud Practitioner.': 'В проектах использую Linux, Docker и GitHub Actions. Получил сертификат AWS Certified Cloud Practitioner.',
+      'View projects': 'Мои проекты',
+      'Selected projects': 'Избранные проекты',
       'Skip to content': 'Перейти к содержимому', 'JUNIOR DEVOPS PORTFOLIO': 'ПОРТФОЛИО JUNIOR DEVOPS', 'Projects': 'Проекты', 'About me': 'Обо мне',
       'KRAKÓW, POLAND': 'КРАКОВ, ПОЛЬША', 'OPEN TO JUNIOR ROLES': 'ОТКРЫТ К JUNIOR-ПОЗИЦИЯМ', 'Small projects.': 'Небольшие проекты.', 'Solid foundations.': 'Крепкая основа.',
       'I’m Dmytro, a computer science student and AWS Certified Cloud Practitioner, building toward my first DevOps role.': 'Я Dmytro, студент информатики и AWS Certified Cloud Practitioner. Развиваюсь, чтобы получить свою первую роль в DevOps.',
@@ -163,6 +169,9 @@ window.PORTFOLIO_I18N = {
       'Filter projects': 'Фильтр проектов', 'Main navigation': 'Основная навигация', 'Dmytro Poliakov, home': 'Dmytro Poliakov, главная', 'Illustrative workflow: code, build, run, observe. A learning loop, not a live deployment.': 'Пример workflow: код, сборка, запуск, наблюдение. Это цикл обучения, а не живое развёртывание.', 'Code to build to run to health check': 'От кода через сборку и запуск к health check'
     },
     uk: {
+      'I build projects with Linux, Docker and GitHub Actions. AWS Certified Cloud Practitioner.': 'У проєктах використовую Linux, Docker і GitHub Actions. Отримав сертифікат AWS Certified Cloud Practitioner.',
+      'View projects': 'Мої проєкти',
+      'Selected projects': 'Вибрані проєкти',
       'Skip to content': 'Перейти до вмісту', 'JUNIOR DEVOPS PORTFOLIO': 'ПОРТФОЛІО JUNIOR DEVOPS', 'Projects': 'Проєкти', 'About me': 'Про мене',
       'KRAKÓW, POLAND': 'КРАКІВ, ПОЛЬЩА', 'OPEN TO JUNIOR ROLES': 'ВІДКРИТИЙ ДО JUNIOR-ПОЗИЦІЙ', 'Small projects.': 'Невеликі проєкти.', 'Solid foundations.': 'Міцна основа.',
       'I’m Dmytro, a computer science student and AWS Certified Cloud Practitioner, building toward my first DevOps role.': 'Я Dmytro, студент інформатики та AWS Certified Cloud Practitioner. Розвиваюся, щоб отримати свою першу роль у DevOps.',
